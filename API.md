@@ -8,6 +8,7 @@ $field->setArray([
 	'inputfield' => 'InputfieldPageModalSearchAndSelect',
 	'template_id' => $templates->get('product')->id,
 	'labelFieldName' => 'title',
+	'selectLabel' => 'Select products',
 	'treeRootId' => $pages->get('/products/')->id,
 	'modalSearchFields' => 'title name body',
 ]);
@@ -22,6 +23,7 @@ $field->save();
 | `labelFieldName` | string | Field for the label, or a format like `{parent.title}: {title}` |
 | `allowUnpub` | bool | Unpublished pages can be selected |
 | `maxSelectedItems` | int | Highest number of pages. 0 for no limit, 1 for a single page |
+| `selectLabel` | string | Label of the button and title of the dialog. For other languages add the language ID to the name, like `selectLabel1234` |
 | `treeRootId` | int | First page of the tree |
 | `modalSearchFields` | string | Fields to search, separated by spaces |
 | `modalSearchOperator` | string | `%=`, `*=`, `~=`, `^=` or `=` |

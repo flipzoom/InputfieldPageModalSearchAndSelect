@@ -42,6 +42,7 @@ defined there as well. These settings are specific to this input:
 
 | Setting | Meaning | Default |
 |---|---|---|
+| Label of the button | Text of the button and title of the dialog, for example "Select categories". One text per language. | Select pages |
 | Start of the page tree | First page of the tree. Does not change which pages can be selected. | Parent of the selectable pages, else the home page |
 | Fields to search | Names of the fields, separated by spaces | `title name` |
 | Search method | Parts of words, phrase, complete words, beginning, or exact text | Parts of words |

@@ -29,6 +29,7 @@
  * @property string $modalSearchFields Names of the fields to search in, separated by spaces
  * @property string $modalSearchOperator Selector operator of the search
  * @property int $modalPageSize Number of pages that are loaded at once
+ * @property string $selectLabel Label of the button and title of the dialog, empty for the standard label
  * @property int|bool $allowDisable Can entries be switched off?
  * @property array|null $disabledValue Entries that are switched off as page ID => position. Only needed without a page field
  * @property string|int $defaultValue Page that is preselected if the field is required and empty
@@ -78,7 +79,7 @@ class InputfieldPageModalSearchAndSelect extends Inputfield
 		return array(
 			'title' => __('Page Modal Search And Select', __FILE__),
 			'summary' => __('Sortable page references that are selected in a dialog with page tree and search. Entries can be switched off without removing them.', __FILE__),
-			'version' => '1.0.0',
+			'version' => '1.1.0',
 			'author' => 'David Karich',
 			'href' => 'https://github.com/flipzoom/InputfieldPageModalSearchAndSelect',
 			'icon' => 'sitemap',
@@ -106,6 +107,7 @@ class InputfieldPageModalSearchAndSelect extends Inputfield
 			'modalSearchFields' => 'title name',
 			'modalSearchOperator' => '%=',
 			'modalPageSize' => 50,
+			'selectLabel' => '',
 			'allowDisable' => 1,
 			'disabledValue' => null,
 			'defaultValue' => '',
@@ -647,6 +649,23 @@ class InputfieldPageModalSearchAndSelect extends Inputfield
 	}
 
 	/**
+	 * Get the label of the button, which is also the title of the dialog
+	 *
+	 * Order: configured label in the language of the user, configured label in the default language, standard label.
+	 *
+	 * @return string
+	 *
+	 */
+	protected function getSelectLabel() {
+		$language = $this->wire()->languages ? $this->wire()->user->language : null;
+		// ProcessWire stores the texts of additional languages under the name of the setting with the ID of the language.
+		$label = $language && !$language->isDefault() ? trim((string) $this->get("selectLabel$language->id")) : '';
+		if($label === '') $label = trim((string) $this->selectLabel);
+		if($label !== '') return $label;
+		return $this->isSingle() ? $this->_('Select page') : $this->_('Select pages');
+	}
+
+	/**
 	 * Get the texts for the script
 	 *
 	 * @return array
@@ -654,7 +673,7 @@ class InputfieldPageModalSearchAndSelect extends Inputfield
 	 */
 	protected function getTexts() {
 		return array(
-			'title' => $this->isSingle() ? $this->_('Select page') : $this->_('Select pages'),
+			'title' => $this->getSelectLabel(),
 			'search' => $this->_('Search pages'),
 			'clear' => $this->_('Clear search'),
 			'close' => $this->_('Close'),
@@ -717,12 +736,11 @@ class InputfieldPageModalSearchAndSelect extends Inputfield
 		$out = '<div';
 		foreach($attributes as $key => $value) $out .= " $key=\"" . $sanitizer->entities((string) $value) . '"';
 		$blank = array('id' => 0, 'label' => '', 'path' => '', 'hidden' => false, 'unpublished' => false, 'edit' => '');
-		$button = $this->isSingle() ? $this->_('Select page') : $this->_('Select pages');
 		return "$out>" .
 			"<ul class='pmss-items'>$items</ul>" .
 			"<p class='pmss-empty'>" . $sanitizer->entities($this->_('Nothing selected yet.')) . '</p>' .
 			"<div class='pmss-actions'><button type='button' class='pmss-open ui-button ui-state-default ui-priority-secondary' aria-haspopup='dialog'>" .
-			wireIconMarkup('sitemap') . ' ' . $sanitizer->entities($button) . "</button><span class='pmss-count' aria-live='polite'></span></div>" .
+			wireIconMarkup('folder-open') . ' ' . $sanitizer->entities($this->getSelectLabel()) . "</button><span class='pmss-count' aria-live='polite'></span></div>" .
 			'<template>' . $this->renderItem($blank, false) . '</template>' .
 			"<input type='hidden' class='pmss-value' id='$id' name='$name' value='" . implode(',', $order) . "'>" .
 			"<input type='hidden' class='pmss-disabled' name='{$name}__disabled' value='" . implode(',', array_keys($disabled)) . "'>" .
@@ -851,6 +869,23 @@ class InputfieldPageModalSearchAndSelect extends Inputfield
 	public function ___getConfigInputfields() {
 		$inputfields = parent::___getConfigInputfields();
 		$modules = $this->wire()->modules;
+
+		/** @var InputfieldText $field */
+		$field = $modules->get('InputfieldText');
+		$field->attr('name', 'selectLabel');
+		$field->attr('value', $this->selectLabel);
+		$field->label = $this->_('Label of the button');
+		$field->description = $this->_('This text is also the title of the dialog, for example "Select categories".');
+		$field->notes = $this->_('Empty: "Select pages", or "Select page" for a single page.');
+		$field->icon = 'folder-open';
+		$languages = $this->wire()->languages;
+		if($languages) {
+			$field->useLanguages = true;
+			foreach($languages as $language) {
+				if(!$language->isDefault()) $field->set("value$language->id", (string) $this->get("selectLabel$language->id"));
+			}
+		}
+		$inputfields->add($field);
 
 		/** @var InputfieldPageListSelect $field */
 		$field = $modules->get('InputfieldPageListSelect');

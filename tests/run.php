@@ -228,6 +228,30 @@ try {
 	$check('titles of selectable pages are complete', 'Beta <b>blue</b> bicycle', $blue);
 	$subfolder->setAndSave('title', 'Subfolder');
 
+	// Label of the button and title of the dialog
+	$getLabels = function() use($getInput) {
+		$markup = $getInput()[1]->render();
+		preg_match('/pmss-open .*?<\/i>\s*(.*?)<\/button>/s', $markup, $button);
+		preg_match('/data-texts="([^"]+)"/', $markup, $texts);
+		return [html_entity_decode($button[1] ?? ''), json_decode(html_entity_decode($texts[1]), true)['title']];
+	};
+	$standard = $getLabels();
+	$check('button and dialog have the same standard label', true, $standard[0] !== '' && $standard[0] === $standard[1]);
+	$field->set('selectLabel', 'Select cars & bikes');
+	$check('label can be configured', ['Select cars & bikes', 'Select cars & bikes'], $getLabels());
+	$otherLanguage = null;
+	if($wire->languages) foreach($wire->languages as $language) if(!$language->isDefault()) $otherLanguage = $language;
+	if($otherLanguage) {
+		$userLanguage = $wire->user->language;
+		$wire->user->setQuietly('language', $otherLanguage);
+		$check('label falls back to the default language', 'Select cars & bikes', $getLabels()[0]);
+		$field->set("selectLabel$otherLanguage->id", 'Other language');
+		$check('label can be translated', ['Other language', 'Other language'], $getLabels());
+		$wire->user->setQuietly('language', $userLanguage);
+	}
+	$field->set('selectLabel', '');
+	$check('empty label shows the standard label', $standard, $getLabels());
+
 	// Paging
 	for($number = 1; $number <= 7; $number++) $createPage('pmss_test_item', $subfolder, "Number $number");
 	$first = $ask('tree', ['parent' => $subfolder->id]);
