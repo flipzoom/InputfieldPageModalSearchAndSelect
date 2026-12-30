@@ -1,0 +1,54 @@
+en,de,description,file,hash
+Page Modal Search And Select,Seitenauswahl mit Baum und Suche,,site/modules/InputfieldPageModalSearchAndSelect/InputfieldPageModalSearchAndSelect.module.php,8f11c64c2ca12ef5463856f4341862c7
+Sortable page references that are selected in a dialog with page tree and search. Entries can be switched off without removing them.,"Sortierbare Seitenreferenzen, die in einem Fenster mit Seitenbaum und Suche ausgewählt werden. Einträge lassen sich ausschalten, ohne sie zu entfernen.",,site/modules/InputfieldPageModalSearchAndSelect/InputfieldPageModalSearchAndSelect.module.php,e407b94470831ffb8f70c548f05bc6fc
+Please reload the page and try again.,Bitte lade die Seite neu und versuche es noch einmal.,,site/modules/InputfieldPageModalSearchAndSelect/InputfieldPageModalSearchAndSelect.module.php,f7709541402a50129103ced7087f48fa
+This page is not part of the tree.,Diese Seite gehört nicht zum Baum.,,site/modules/InputfieldPageModalSearchAndSelect/InputfieldPageModalSearchAndSelect.module.php,73a0a03ab00e91cb0537bbeae3707646
+Select page,Seite auswählen,,site/modules/InputfieldPageModalSearchAndSelect/InputfieldPageModalSearchAndSelect.module.php,8ba54dbad465b9fc7e037730a814d307
+Select pages,Seiten auswählen,,site/modules/InputfieldPageModalSearchAndSelect/InputfieldPageModalSearchAndSelect.module.php,4947db62e5b74b73e637f5c4533871c3
+Search pages,Seiten suchen,,site/modules/InputfieldPageModalSearchAndSelect/InputfieldPageModalSearchAndSelect.module.php,9003fc7489e6aec510d20674d0495601
+Clear search,Suche leeren,,site/modules/InputfieldPageModalSearchAndSelect/InputfieldPageModalSearchAndSelect.module.php,9983381c21069a3d6e4432e0aaea0079
+Close,Schließen,,site/modules/InputfieldPageModalSearchAndSelect/InputfieldPageModalSearchAndSelect.module.php,d3d2e617335f08df83599665eef8a418
+Cancel,Abbrechen,,site/modules/InputfieldPageModalSearchAndSelect/InputfieldPageModalSearchAndSelect.module.php,ea4788705e6873b424c65e91c2846b19
+Apply,Übernehmen,,site/modules/InputfieldPageModalSearchAndSelect/InputfieldPageModalSearchAndSelect.module.php,9639e32cab248434a17ab32237cb3b71
+Loading …,Wird geladen …,,site/modules/InputfieldPageModalSearchAndSelect/InputfieldPageModalSearchAndSelect.module.php,fc933faa2646285ad5c418fcaa74c91a
+Load more,Mehr laden,,site/modules/InputfieldPageModalSearchAndSelect/InputfieldPageModalSearchAndSelect.module.php,f6b5f35f6564a567f1810df0b730e3dc
+Show subpages,Unterseiten anzeigen,,site/modules/InputfieldPageModalSearchAndSelect/InputfieldPageModalSearchAndSelect.module.php,a4072a8394f7530cf5269d5c257a762b
+No subpages,Keine Unterseiten,,site/modules/InputfieldPageModalSearchAndSelect/InputfieldPageModalSearchAndSelect.module.php,4bdb4be487fe25ddad5e75653d05d36c
+No pages found. Try fewer or other words.,Keine Seiten gefunden. Versuche es mit weniger oder anderen Wörtern.,,site/modules/InputfieldPageModalSearchAndSelect/InputfieldPageModalSearchAndSelect.module.php,45f9ccc75f71e3ff8f56aee2b1fbc756
+Results: %d,Treffer: %d,,site/modules/InputfieldPageModalSearchAndSelect/InputfieldPageModalSearchAndSelect.module.php,d9550b8c54de94fd0fb9867c0b24380c
+Selected: %d,Ausgewählt: %d,,site/modules/InputfieldPageModalSearchAndSelect/InputfieldPageModalSearchAndSelect.module.php,7a4ed9217dedfd6881982030921c995a
+Select all shown,Alle angezeigten auswählen,,site/modules/InputfieldPageModalSearchAndSelect/InputfieldPageModalSearchAndSelect.module.php,851ea29c7c04e7e7d1644a33059ef1c9
+Cannot be selected,Nicht auswählbar,,site/modules/InputfieldPageModalSearchAndSelect/InputfieldPageModalSearchAndSelect.module.php,e1070c2aa184ee376ca45d514d4fb685
+You can select up to %d pages.,Du kannst höchstens %d Seiten auswählen.,,site/modules/InputfieldPageModalSearchAndSelect/InputfieldPageModalSearchAndSelect.module.php,ce09c1c9e7288a5f753ae1cfb2bd87cd
+The pages could not be loaded.,Die Seiten konnten nicht geladen werden.,,site/modules/InputfieldPageModalSearchAndSelect/InputfieldPageModalSearchAndSelect.module.php,e851a13fec62748ec0e81c5340bedee0
+Try again,Noch einmal versuchen,,site/modules/InputfieldPageModalSearchAndSelect/InputfieldPageModalSearchAndSelect.module.php,f915a95e609bbd517a8a1e7bdcceef37
+Hidden,Versteckt,,site/modules/InputfieldPageModalSearchAndSelect/InputfieldPageModalSearchAndSelect.module.php,7acdf85c69cc3c5305456a293524386e
+Unpublished,Unveröffentlicht,,site/modules/InputfieldPageModalSearchAndSelect/InputfieldPageModalSearchAndSelect.module.php,0774e163cd7df482edd2abd498189f8b
+Switch off,Ausschalten,,site/modules/InputfieldPageModalSearchAndSelect/InputfieldPageModalSearchAndSelect.module.php,b77ccd49594aef5a964bf4cc50d9b9d2
+Switch on,Einschalten,,site/modules/InputfieldPageModalSearchAndSelect/InputfieldPageModalSearchAndSelect.module.php,65fced2985ea554c41ced131b0d8cefc
+Nothing selected yet.,Noch nichts ausgewählt.,,site/modules/InputfieldPageModalSearchAndSelect/InputfieldPageModalSearchAndSelect.module.php,1d78c008548fcbc28906792dfd84f0f9
+"Move: drag, or use the arrow keys",Verschieben: ziehen oder Pfeiltasten benutzen,,site/modules/InputfieldPageModalSearchAndSelect/InputfieldPageModalSearchAndSelect.module.php,e940938f6a43359abb08c919440addea
+Switched off,Ausgeschaltet,,site/modules/InputfieldPageModalSearchAndSelect/InputfieldPageModalSearchAndSelect.module.php,1aaf2e2da482bd8b90b254e4814b107b
+Edit page,Seite bearbeiten,,site/modules/InputfieldPageModalSearchAndSelect/InputfieldPageModalSearchAndSelect.module.php,3fa4031425bbfdb55a03849422d8d9dc
+Remove,Entfernen,,site/modules/InputfieldPageModalSearchAndSelect/InputfieldPageModalSearchAndSelect.module.php,1063e38cb53d94d386f21227fcd84717
+These pages cannot be selected here: %s,Diese Seiten können hier nicht ausgewählt werden: %s,,site/modules/InputfieldPageModalSearchAndSelect/InputfieldPageModalSearchAndSelect.module.php,0e3f137a38d7496c317412a2f45b9147
+Start of the page tree,Start des Seitenbaums,,site/modules/InputfieldPageModalSearchAndSelect/InputfieldPageModalSearchAndSelect.module.php,49de9bafa5f9875cc58e7085f2064581
+The tree in the dialog starts with this page. This does not change which pages can be selected.,"Der Baum im Fenster beginnt mit dieser Seite. Welche Seiten auswählbar sind, ändert sich dadurch nicht.",,site/modules/InputfieldPageModalSearchAndSelect/InputfieldPageModalSearchAndSelect.module.php,6fd2e9db9ae51fdf29a536b0453e5ec0
+"Empty: the parent of the selectable pages, or the home page.","Leer: die Elternseite der auswählbaren Seiten, sonst die Startseite.",,site/modules/InputfieldPageModalSearchAndSelect/InputfieldPageModalSearchAndSelect.module.php,1b93817bb60101399d3bb999f41ef7c5
+Fields to search,Durchsuchte Felder,,site/modules/InputfieldPageModalSearchAndSelect/InputfieldPageModalSearchAndSelect.module.php,4c1005e325d721efd560d1824abdf623
+"Names of the fields, separated by spaces. Text fields such as ""body"" are possible as well.","Namen der Felder, durch Leerzeichen getrennt. Auch Textfelder wie „body“ sind möglich.",,site/modules/InputfieldPageModalSearchAndSelect/InputfieldPageModalSearchAndSelect.module.php,e90fbc100ade5b97e5d2de90bf3e45ca
+The ID of a page is always found.,Die ID einer Seite wird immer gefunden.,,site/modules/InputfieldPageModalSearchAndSelect/InputfieldPageModalSearchAndSelect.module.php,bbeafdbbafffb67d6107f677d0f7d07d
+Search method,Suchmethode,,site/modules/InputfieldPageModalSearchAndSelect/InputfieldPageModalSearchAndSelect.module.php,412239eb49e3ef4d0e954498999751e7
+"Full text methods are faster for long texts, but need complete words.","Volltext-Methoden sind bei langen Texten schneller, brauchen aber ganze Wörter.",,site/modules/InputfieldPageModalSearchAndSelect/InputfieldPageModalSearchAndSelect.module.php,ffdd0075c882ddf58e3d0450c0c3eb6e
+"Contains all words, also parts of words","Enthält alle Wörter, auch Wortteile",,site/modules/InputfieldPageModalSearchAndSelect/InputfieldPageModalSearchAndSelect.module.php,d80559427831a19a79a57ba7afd9d881
+Contains the phrase (full text),Enthält die Wortfolge (Volltext),,site/modules/InputfieldPageModalSearchAndSelect/InputfieldPageModalSearchAndSelect.module.php,d36c2bdd33c489cc8907f03931743917
+Contains all complete words (full text),Enthält alle ganzen Wörter (Volltext),,site/modules/InputfieldPageModalSearchAndSelect/InputfieldPageModalSearchAndSelect.module.php,0438008428fecdbf3e68dd426eb12dda
+Starts with the text,Beginnt mit dem Text,,site/modules/InputfieldPageModalSearchAndSelect/InputfieldPageModalSearchAndSelect.module.php,4a0461f0483b110a59a6ca8af468203c
+Is exactly the text,Ist genau der Text,,site/modules/InputfieldPageModalSearchAndSelect/InputfieldPageModalSearchAndSelect.module.php,3a83d08fde31e404eaccc65c6bdddbcf
+Pages per step,Seiten pro Schritt,,site/modules/InputfieldPageModalSearchAndSelect/InputfieldPageModalSearchAndSelect.module.php,8e4c2c03360a626b4898ee537469d670
+So many pages are loaded at once in the tree and in the results.,So viele Seiten werden im Baum und in den Treffern auf einmal geladen.,,site/modules/InputfieldPageModalSearchAndSelect/InputfieldPageModalSearchAndSelect.module.php,5effabdb3a7e3f8490247821e2e1444c
+Highest number of pages,Höchstzahl der Seiten,,site/modules/InputfieldPageModalSearchAndSelect/InputfieldPageModalSearchAndSelect.module.php,d9283962176cd5c7d2378553001c2aa2
+0 means no limit. Fields for a single page always allow one page.,0 bedeutet keine Grenze. Felder für eine einzelne Seite erlauben immer genau eine Seite.,,site/modules/InputfieldPageModalSearchAndSelect/InputfieldPageModalSearchAndSelect.module.php,e4103eea039ffd8628bed5565d4c415a
+Entries can be switched off,Einträge lassen sich ausschalten,,site/modules/InputfieldPageModalSearchAndSelect/InputfieldPageModalSearchAndSelect.module.php,30034521cc90c29b63c62c50135bb104
+"Entries that are switched off stay in the list, but are not part of the field value. The website does not show them.","Ausgeschaltete Einträge bleiben in der Liste, gehören aber nicht zum Feldwert. Die Website zeigt sie nicht an.",,site/modules/InputfieldPageModalSearchAndSelect/InputfieldPageModalSearchAndSelect.module.php,a151ae2d504ef744644a9eac73ecac42
+"The field ""%1$s"" now uses the input %2$s.",Das Feld „%1$s“ verwendet jetzt das Eingabefeld %2$s.,,site/modules/InputfieldPageModalSearchAndSelect/InputfieldPageModalSearchAndSelect.module.php,ce5a7d0e43f76653b63c3c1766634262

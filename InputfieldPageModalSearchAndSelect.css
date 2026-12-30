@@ -1,0 +1,109 @@
+/**
+ * Page Modal Search And Select
+ *
+ * All colors come from the admin theme, so the input follows its light and dark mode. The second value of each
+ * variable is for themes without these variables.
+ */
+.pmss, .pmss-dialog {
+	--pmss-text: var(--pw-text-color, #354b60);
+	--pmss-muted: var(--pw-muted-color, #6c7a89);
+	--pmss-line: var(--pw-border-color, #d9e1ea);
+	--pmss-surface: var(--pw-blocks-background, #fff);
+	--pmss-input: var(--pw-inputs-background, #f7f9fb);
+	--pmss-accent: var(--pw-main-color, #2f7fd8);
+	--pmss-hover: color-mix(in srgb, var(--pmss-text) 6%, transparent);
+}
+.pmss [hidden], .pmss-dialog [hidden] { display: none !important; }
+
+/* List of selected pages */
+.pmss .pmss-items { margin: 0; padding: 0; list-style: none; border: 1px solid var(--pmss-line); border-radius: 10px; overflow: hidden; background: var(--pmss-surface); }
+.pmss .pmss-item { display: flex; align-items: center; gap: 4px; margin: 0; padding: 4px 8px 4px 4px; background: var(--pmss-surface); }
+.pmss .pmss-item + .pmss-item { border-top: 1px solid var(--pmss-line); }
+.pmss-single .pmss-item { padding-left: 14px; }
+.pmss-is-empty .pmss-items { display: none; }
+.pmss .pmss-empty { display: none; margin: 0; color: var(--pmss-muted); }
+.pmss-is-empty .pmss-empty { display: block; }
+.pmss-text { flex: 1 1 auto; min-width: 0; padding: 4px 0; line-height: 1.35; text-align: left; overflow-wrap: anywhere; }
+.pmss-label { display: block; color: var(--pmss-text); }
+.pmss-path { display: block; font-size: 12px; color: var(--pmss-muted); }
+.pmss-path:empty { display: none; }
+.pmss-off .pmss-label { color: var(--pmss-muted); text-decoration: line-through; }
+.pmss-off .pmss-text { opacity: .7; }
+.pmss .pmss-off { background: var(--pmss-hover); }
+.pmss-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 10px; }
+.pmss .pmss-actions .pmss-open { margin: 0; }
+.pmss-count { font-size: 13px; color: var(--pmss-muted); }
+.pmss .pmss-item.ui-sortable-helper { border: 0; border-radius: 8px; box-shadow: 0 6px 20px rgba(0, 0, 0, .18); }
+.pmss .pmss-placeholder { margin: 0; background: color-mix(in srgb, var(--pmss-accent) 12%, transparent); list-style: none; }
+
+/* Small buttons with an icon */
+.pmss .pmss-button, .pmss-dialog .pmss-button { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 36px; height: 36px; margin: 0; padding: 0; font-size: 15px; line-height: 1; color: var(--pmss-muted); background: none; border: 0; border-radius: 8px; box-shadow: none; cursor: pointer; transition: background-color .15s ease-out, color .15s ease-out; }
+.pmss .pmss-button:hover, .pmss-dialog .pmss-button:hover { color: var(--pmss-text); background: var(--pmss-hover); }
+.pmss .pmss-button i, .pmss-dialog .pmss-button i { margin: 0; }
+.pmss .pmss-handle { cursor: grab; touch-action: none; }
+.pmss .pmss-handle:active { cursor: grabbing; }
+.pmss .pmss-toggle { font-size: 19px; }
+.pmss .pmss-item:not(.pmss-off) .pmss-toggle { color: var(--pmss-accent); }
+.pmss button:focus-visible, .pmss a:focus-visible, .pmss-dialog button:focus-visible { outline: 2px solid var(--pmss-accent); outline-offset: -2px; }
+.pmss-badge { flex: none; padding: 2px 8px; font-size: 11px; line-height: 1.5; color: var(--pmss-text); background: color-mix(in srgb, var(--pmss-text) 11%, transparent); border-radius: 20px; }
+
+/* Dialog */
+.pmss-no-scroll { overflow: hidden; scrollbar-gutter: stable; }
+.pmss-dialog { width: min(760px, calc(100vw - 32px)); height: min(720px, calc(100vh - 48px)); max-width: none; max-height: none; margin: auto; padding: 0; color: var(--pmss-text); background: var(--pmss-surface); border: 1px solid var(--pmss-line); border-radius: 14px; box-shadow: 0 20px 60px rgba(0, 0, 0, .3); overflow: hidden; }
+.pmss-dialog[open] { display: flex; flex-direction: column; animation: pmss-enter .18s ease-out; }
+.pmss-dialog::backdrop { background: rgba(0, 0, 0, .5); }
+@keyframes pmss-enter { from { opacity: 0; transform: translateY(8px); } }
+.pmss-dialog-header { display: flex; align-items: center; gap: 12px; padding: 14px 12px 10px 20px; }
+.pmss-dialog-title { flex: 1 1 auto; min-width: 0; }
+.pmss-dialog-title strong { display: block; font-size: 18px; line-height: 1.3; color: var(--pmss-text); }
+.pmss-dialog-title span { font-size: 13px; color: var(--pmss-muted); }
+.pmss-search { position: relative; padding: 0 20px 14px; border-bottom: 1px solid var(--pmss-line); }
+.pmss-search > i { position: absolute; top: 14px; left: 32px; color: var(--pmss-muted); }
+.pmss-dialog .pmss-search input { width: 100%; height: 42px; margin: 0; padding: 0 42px 0 40px; font-size: 15px; color: var(--pmss-text); background: var(--pmss-input); border: 1px solid var(--pmss-line); border-radius: 10px; }
+.pmss-dialog .pmss-search input:focus { border-color: var(--pmss-accent); outline: 0; }
+.pmss-dialog .pmss-search .pmss-button { position: absolute; top: 3px; right: 23px; }
+.pmss-dialog-body { flex: 1 1 auto; min-height: 0; padding: 10px 12px; overflow-y: auto; overscroll-behavior: contain; }
+.pmss-dialog-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; padding: 12px 20px; border-top: 1px solid var(--pmss-line); }
+.pmss-dialog .pmss-dialog-footer .ui-button { margin: 0; }
+.pmss-status { flex: 1 1 auto; font-variant-numeric: tabular-nums; color: var(--pmss-muted); }
+.pmss-status-hint { font-weight: 600; color: var(--pmss-text); }
+
+/* Rows of the tree and of the results */
+.pmss-dialog .pmss-nodes { margin: 0; padding: 0; list-style: none; }
+.pmss-dialog .pmss-node { margin: 0; padding: 0; }
+.pmss-children { display: none; margin-left: 18px; padding-left: 6px; border-left: 1px solid var(--pmss-line); }
+.pmss-open-node > .pmss-children { display: block; }
+.pmss-row { display: flex; align-items: center; gap: 6px; padding-right: 10px; border-radius: 8px; transition: background-color .12s ease-out; }
+.pmss-row:hover { background: var(--pmss-hover); }
+.pmss-row:has(.pmss-row-main:disabled):hover { background: none; }
+.pmss-opener { flex: none; width: 36px; }
+.pmss-opener i { transition: transform .15s ease-out; }
+.pmss-open-node > .pmss-row .pmss-opener i { transform: rotate(90deg); }
+.pmss-dialog .pmss-row-main { display: flex; flex: 1 1 auto; align-items: center; gap: 8px; min-width: 0; min-height: 40px; margin: 0; padding: 2px 4px; font: inherit; color: inherit; text-align: left; background: none; border: 0; border-radius: 8px; box-shadow: none; cursor: pointer; }
+.pmss-check { flex: none; font-size: 18px; color: var(--pmss-muted); }
+[aria-checked="true"] > .pmss-check { color: var(--pmss-accent); }
+[aria-checked="true"] .pmss-label { font-weight: 600; }
+.pmss-row-locked .pmss-label { color: var(--pmss-muted); opacity: .75; }
+.pmss-dialog .pmss-row-main:disabled { cursor: not-allowed; }
+.pmss-template { flex: 0 1 auto; max-width: 35%; font-size: 12px; text-align: right; color: var(--pmss-muted); overflow-wrap: anywhere; }
+.pmss-hint { padding: 10px 12px; color: var(--pmss-muted); }
+.pmss-dialog .pmss-link { margin: 0; padding: 8px 10px; font: inherit; font-size: 14px; color: var(--pmss-accent); background: none; border: 0; border-radius: 8px; box-shadow: none; cursor: pointer; }
+.pmss-dialog .pmss-link:hover { background: var(--pmss-hover); }
+.pmss-results-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 2px 6px 10px; font-size: 14px; color: var(--pmss-muted); }
+
+@media (max-width: 640px) {
+	.pmss-dialog { width: 100vw; height: 100vh; height: 100dvh; border: 0; border-radius: 0; }
+	.pmss-template { display: none; }
+	.pmss-children { margin-left: 10px; padding-left: 2px; }
+	/* The buttons move below the name, so long names stay readable. */
+	.pmss .pmss-item { flex-wrap: wrap; justify-content: flex-end; }
+	.pmss .pmss-text { flex-basis: calc(100% - 44px); }
+	.pmss-single .pmss-text { flex-basis: 100%; }
+	.pmss .pmss-badge { margin-right: auto; }
+	.pmss-dialog-footer .ui-button { flex: 1 1 auto; }
+	.pmss-status { flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.pmss-dialog[open] { animation: none; }
+	.pmss *, .pmss-dialog * { transition: none !important; }
+}
